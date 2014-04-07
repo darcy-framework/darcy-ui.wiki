@@ -20,7 +20,7 @@ public class MyHomePage extends AbstractView {
   }
 ```
 
-As you can see, we refer to elements declaratively by their element type. Each element interface has a simple and convenient API specific to that type. Folks coming from Selenium WebDriver will welcome the familiar and fluent [```By```][3] syntax.
+As you can see, we refer to elements declaratively by their element type. Each element interface has a simple and convenient API specific to that type. Folks coming from Selenium WebDriver will welcome the familiar and fluent [```By```][3] syntax for specifying locators.
 
 ## Load conditions
 Often, it is necessary to make some check before interacting with a page object to ensure that it is loaded and ready to be poked at by our simulated user. Humans have the luxury of patience. Computers... not so much. With Darcy, you can say what elements to wait for with annotations. That way, whenever you are opening or transitioning to this page, Darcy will wait for those elements to be present before letting your automation code continue.
