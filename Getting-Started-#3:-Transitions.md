@@ -1,0 +1,5 @@
+In the Page Object Pattern, it is desirable, if not necessary, to have methods return new page objects, corresponding to where that method might take you. If you click the login button, and your expecting it to succeed, it takes you to your home page, for example. In Darcy, this event&mdash;where the result of user input is a new page&mdash;is called a "transition."
+
+Transitions are special. Transitions are one place where you commonly determine whether something is working, and if it's not working, you'll usually get some information about what went wrong instead. They're where you get feedback from the UI after some user input. In web applications, they're where you get responses from the server, which can include one of dozens of status codes. In light of this, Darcy lets you declare, and wait for, a ```TransitionEvent``` that takes into account the specialness of transitions.
+
+TODO: Finish this
