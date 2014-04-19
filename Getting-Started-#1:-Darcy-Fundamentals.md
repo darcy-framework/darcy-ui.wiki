@@ -23,7 +23,7 @@ public class MyHomePage extends AbstractView {
 As you can see, we refer to elements declaratively by their element type. Each element interface has a simple and convenient API specific to that type. Folks coming from Selenium WebDriver will welcome the familiar and fluent [```By```][3] syntax for specifying locators.
 
 ## Load conditions
-Often, it is necessary to make some check before interacting with a page object to ensure that it is loaded and ready to be poked at by our simulated user. Humans have the luxury of patience. Computers... not so much. With Darcy, you can say what elements to wait for with annotations. That way, whenever you are opening or transitioning to this page, Darcy will wait for those elements to be present before letting your automation code continue.
+Often, it is necessary to make some check before interacting with a page object to ensure that it is loaded and ready to be poked at by our simulated user. Humans have the luxury of patience. Computers... not so much. With Darcy, you can say what elements to wait for with annotations. That way, whenever you are opening or transitioning to this page, Darcy will wait for those elements to be visible before letting your automation code continue.
 
 Check out the updated example:
 
@@ -41,7 +41,7 @@ public class MyHomePage extends AbstractView {
   Label errorMsg = label(By.class("error"));
 ```
 
-As you might expect, ```RequireAll``` makes Darcy wait for all of the elements we've defined to be present before interacting with this View. That is, except the ```errorMsg``` element, which is only present if there's an error, and so is annotated with ```NotRequired```. Alternatively, we could add a ```Required``` annotation to select elements, too, but often it's quicker to require them all and then remove a few as necessary.
+As you might expect, ```RequireAll``` makes Darcy wait for all of the elements we've defined to be visible before interacting with this View. That is, except the ```errorMsg``` element, which is only present if there's an error, and so is annotated with ```NotRequired```. Alternatively, we could add a ```Required``` annotation to select elements, too, but often it's quicker to require them all and then remove a few as necessary.
 
  [1]: https://github.com/darcy-framework/darcy/blob/master/src/main/java/com/redhat/darcy/ui/View.java
  [2]: https://github.com/darcy-framework/darcy/blob/master/src/main/java/com/redhat/darcy/ui/Locator.java
