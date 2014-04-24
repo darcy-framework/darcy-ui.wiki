@@ -1,4 +1,4 @@
-In Darcy, the fundamental UI modelling type is a [```View```][1]. Views can be entire pages, or subsets of a page. You can model a reusable widget (say, a jQuery datatable or calendar plugin) with a View, and reuse it in other Views like you would an element. If you're modelling a web application, think of View as simply DOM. DOM is a tree structure, and a View can start at any point in the tree. But let's start with the most basic example, the simple page object.
+In Darcy, the fundamental UI modelling type is a [```View```][1]. Views can be entire pages, or subsets of a page. You can model a reusable widget (say, a jQuery datatable or calendar plugin) with a View, and reuse it in other Views like you would an element. If you're modelling a web application, think of View as simply DOM. DOM is a tree structure, and a View can start at any point in the tree. That starting point is the View's [```ViewContext```][4].But let's start with the most basic example, the simple page object.
 
 ## Working with elements on a View
 For this example let's take a look at a simple home page where you can log in. While these examples are all examples of web sites, you'll notice the only thing web specific about these page objects might be the [```Locator```][2]s used to find the elements on screen. I say *might* because this is really up to the plugin wrapping the automation library actually finding the elements. We'll talk about that later.
@@ -46,3 +46,4 @@ As you might expect, ```RequireAll``` makes Darcy wait for all of the elements w
  [1]: https://github.com/darcy-framework/darcy/blob/master/src/main/java/com/redhat/darcy/ui/View.java
  [2]: https://github.com/darcy-framework/darcy/blob/master/src/main/java/com/redhat/darcy/ui/Locator.java
  [3]: https://github.com/darcy-framework/darcy/blob/master/src/main/java/com/redhat/darcy/ui/By.java
+ [4]: https://github.com/darcy-framework/darcy/blob/master/src/main/java/com/redhat/darcy/ui/ViewContext.java
