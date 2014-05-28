@@ -9,9 +9,9 @@ To get started with darcy, you'll have it import an _implementation_ of its API.
 
 For the latest version please see the darcy-webdriver page.
 
-## darcy Fundamentals: Views and Elements
+## darcy fundamentals: Views and Elements
 
-Darcy's domain model consists of two main constructs: Views and Elements. Views are your typical page object, minus the stipulation that they _have_ to represent _whole pages_; they can also represent other collections of Elements (such as a widget on a page, or a reusable menu). In fact that's really just what a View is: a collection of elements. The APIs for your Views are derived from behavior your user's get from those collections of elements. Darcy provides an opinionated structure and API for defining Views. We'll go over that in these tutorials.
+Darcy's domain model consists of two main constructs: ```View```s and ```Element```s. Views are your typical page object, minus the stipulation that they _have_ to represent _whole pages_; they can also represent other collections of elements (such as a widget on a page, or a reusable menu). In fact that's really just what a View is: a collection of elements. The APIs for your Views are derived from behavior your user's get from those collections of elements. Darcy provides an opinionated structure and API for defining Views and tying them together. We'll go over that in these tutorials.
 
 Elements are the concise UI atoms that make up a View. Elements are 1:1 with your typical fundamental UI element types: text inputs, buttons, select boxes, etc. Darcy only provides an API for these elements, and leaves it up to a wrapper around some automation library to implement them. That is what [darcy-webdriver](https://github.com/darcy-framework/darcy-webdriver) is.
 
