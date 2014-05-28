@@ -1,4 +1,4 @@
-## project setup
+## Project setup
 
 To get started with darcy, you'll have it import an _implementation_ of its API. At the moment, the only implementation is [darcy-webdriver](https://github.com/darcy-framework/darcy-webdriver), driven by [Selenium WebDriver](http://docs.seleniumhq.org/).
 
@@ -19,7 +19,7 @@ Elements are the concise UI atoms that make up a View. Elements are 1:1 with you
 
 By default, darcy's API's are not even web specific. UI is a common language that exists far beyond the browser. But, browsers are ripe for automating, and have their own unique domain. For this, there is the tiny [darcy-web](https://github.com/darcy-framework/darcy-web) project, which provides some web-specific structure to darcy.
 
-## "custom" elements
+## "Custom" elements
 
 What is a table? Is it an element? Or is it a collection of more atomic elements? What is a calendar widget? Is the Calendar an element? In darcy, they can, and should be, both a View and an Element. They can behave like a singular element by simply implementing [```Element```][1] (or some extension thereof), and collect a handful of elements into a higher level API by being a View. We'll learn about how to write and integrate custom element implementations later.
 
