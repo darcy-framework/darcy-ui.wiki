@@ -2,7 +2,10 @@ In Darcy, the fundamental UI modelling type is a [```View```][1]. Views can be e
 
 Enough details, let's start with the most basic example, the simple page object.
 
-## Working with elements on a View
+## Extend AbstractView
+
+
+## Elements as fields
 For this example let's take a look at a simple home page where you can log in.
 
 ```java
@@ -27,6 +30,12 @@ public class MyHomePage extends AbstractView {
 As you can see, we refer to elements declaratively by their element type. Each element interface has a simple and convenient API specific to that type. For example, a TextInput has a clearAndType method, while a Button does not. Folks coming from Selenium WebDriver will welcome the familiar and fluent [```By```][3] syntax for specifying locators. For web-specific locators, see [darcy-web][5]'s [```By```][6] extension.
 
 As in WebDriver's PageFactory, elements are _lazily loaded_, that is, no attempt is actually made to find that element until a method is called on the element reference instance. If the element is not found then, an exception will be thrown, _unless_ the method called was ```isDisplayed```. ```isDisplayed``` will never throw an exception: it will just return false.
+
+## Defining elements at runtime
+
+## Almost done
+
+## Next steps
 
  [1]: https://github.com/darcy-framework/darcy/blob/master/src/main/java/com/redhat/darcy/ui/View.java
  [2]: https://github.com/darcy-framework/darcy/blob/master/src/main/java/com/redhat/darcy/ui/Locator.java
