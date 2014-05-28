@@ -65,6 +65,32 @@ public class MyHomePage extends AbstractView {
 As you can see, it's a little more verbose, but it allows us to put off creating a ```Locator``` until the method is called, which will be necessary on occasion.
 
 ## Almost done
+We said the contract of a view is that it must implement the ```View``` interface. These views have extended ```AbstractView```, which does that for us. Now, we can imagine how ```setContext``` and ```getContext``` could be implemented, but what about ```isLoaded?``` How does ```AbstractView``` know whether to return true or false for that method? The answer is right now, it doesn't! But we can fix that quite easily.
+
+```java
+import static com.redhat.darcy.ui.Elements.*;
+
+@RequireAll
+public class MyHomePage extends AbstractView {
+  TextInput login = textInput(By.id("login"));
+  TextInput password = textInput(By.id("password"));
+  Button submit = button(By.id("submit"));
+
+  @NotRequired
+  Label errorMsg = label(By.class("error"));
+
+  public void login(Credentials credentials) {
+    login.clearAndType(credentials.login());
+    password.clearAndType(credentials.password());
+    submit.click();
+    // TODO: Return an instance of the next page object
+  }
+}
+```
+
+Did you see what we changed? We added annotations. One at the a class target (```RequireAll```) and one with a field target (```NotRequired```). I bet you can guess what these do! ```RequireAll``` tells ```AbstractView``` that in order for this view to be considered loaded, all of the declared element fields must be displayed, except those annotated with ```NotRequired```. Now ```AbstractView``` knows how to determine if our view is loaded or not.
+
+If you ever needed finer grain control in determining whether a view was loaded or not, you can override the protected method ```loadCondition``` which returns a function that can be used to evaluate whether or not the view is loaded, in addition to annotated elements. If no elements are annotated and ```loadCondition``` is not overriden, an exception will be thrown on a call to ```setContext``` or ```isLoaded``` for that view.
 
 ## Next steps
 
