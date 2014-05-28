@@ -64,7 +64,7 @@ public class MyHomePage extends AbstractView {
 
 As you can see, it's a little more verbose, but it allows us to put off creating a ```Locator``` until the method is called, which will be necessary on occasion.
 
-## Almost done
+## Load conditions
 We said the contract of a view is that it must implement the ```View``` interface. These views have extended ```AbstractView```, which does that for us. Now, we can imagine how ```setContext``` and ```getContext``` could be implemented, but what about ```isLoaded?``` How does ```AbstractView``` know whether to return true or false for that method? The answer is right now, it doesn't! But we can fix that quite easily.
 
 ```java
@@ -93,6 +93,8 @@ Did you see what we changed? We added annotations. One at the a class target (``
 If you ever needed finer grain control in determining whether a view was loaded or not, you can override the protected method ```loadCondition``` which returns a function that can be used to evaluate whether or not the view is loaded, in addition to annotated elements. If no elements are annotated and ```loadCondition``` is not overriden, an exception will be thrown on a call to ```setContext``` or ```isLoaded``` for that view.
 
 ## Next steps
+
+So now we have a page object that is valid at compile and runtime. Unfortunately, our view is still missing something key. I left something out when I said a view is an organization of elements. A view is also an organization of _behaviors_. A view must take ownership of the behavior that is exercised as a result of interacting with its elements. That is, after we click submit, its our view's responsibility to wait for the next page to load before returning from the method. Let's see what facilities darcy provides for us to accomplish just that in [[tutorial #3|Getting Started #3: Synq and Transitions]].
 
  [1]: https://github.com/darcy-framework/darcy/blob/master/src/main/java/com/redhat/darcy/ui/View.java
  [2]: https://github.com/darcy-framework/darcy/blob/master/src/main/java/com/redhat/darcy/ui/Locator.java
