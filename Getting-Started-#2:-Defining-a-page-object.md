@@ -23,11 +23,11 @@ There are two ways to interact with elements. The first we'll introduce is the m
 import static com.redhat.darcy.ui.Elements.*;
 
 public class MyHomePage extends AbstractView {
-  TextInput login = textInput(By.id("login"));
-  TextInput password = textInput(By.id("password"));
-  Button submit = button(By.id("submit"));
+  private TextInput login = textInput(By.id("login"));
+  private TextInput password = textInput(By.id("password"));
+  private Button submit = button(By.id("submit"));
 
-  Label errorMsg = label(By.class("error"));
+  private Label errorMsg = label(By.class("error"));
 
   public void login(Credentials credentials) {
     login.clearAndType(credentials.login());
@@ -50,9 +50,9 @@ Here's an equivalent version of page object that looks up elements via the conte
 ```java
 public class MyHomePage extends AbstractView {
   public void login(Credentials credentials) {
-    TextInput login = getContext().element().textInput(By.id("login"));
-    TextInput password = getContext().element().textInput(By.id("password"));
-    Button submit = getContext().element().button(By.id("submit"));
+    private TextInput login = getContext().element().textInput(By.id("login"));
+    private TextInput password = getContext().element().textInput(By.id("password"));
+    private Button submit = getContext().element().button(By.id("submit"));
     
     login.clearAndType(credentials.login());
     password.clearAndType(credentials.password());
@@ -72,9 +72,9 @@ import static com.redhat.darcy.ui.Elements.*;
 
 @RequireAll
 public class MyHomePage extends AbstractView {
-  TextInput login = textInput(By.id("login"));
-  TextInput password = textInput(By.id("password"));
-  Button submit = button(By.id("submit"));
+  private TextInput login = textInput(By.id("login"));
+  private TextInput password = textInput(By.id("password"));
+  private Button submit = button(By.id("submit"));
 
   @NotRequired
   Label errorMsg = label(By.class("error"));
