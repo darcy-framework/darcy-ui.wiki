@@ -1,4 +1,5 @@
 Welcome to the darcy wiki!
 
-## Content
-* [[Getting started #1: Darcy Fundamentals|Getting-started-#1:-Darcy-fundamentals]]
+## Tutorials
+* [[Getting Started #1: Project setup and darcy fundamentals]]
+* [[Getting Started #2: Defining a page object]]
