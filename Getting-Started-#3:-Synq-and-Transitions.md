@@ -16,11 +16,11 @@ public class GoogleSearch extends AbstractView {
   @Require
   private final TextInput query = textInput(By.id("gbqfq"));
 
-  public void searchFor(String queryToSearch) {
+  public List<SearchResult> searchFor(String queryToSearch) {
     query.clearAndType(queryToSearch);
 
-    after(() -> query.sendKeys('\n'))
-      .expect(() -> !getSearchResults().isEmpty())
+    return after(() -> query.sendKeys('\n'))
+      .expect(this::getSearchResults, results -> !results.isEmpty())
       .waitUpTo(30, TimeUnit.SECONDS);
   }
 
@@ -33,11 +33,47 @@ public class GoogleSearch extends AbstractView {
 }
 ```
 
-So, if you're not familiar with Java 8's lambda expressions, [now's the time to review][2]. What we're doing here should be pretty readable: after we press enter on the query text box, we should expect at least one search result to be displayed, and we want to wait up to 30 seconds for that expectation to be met. Behind the scenes, the enter key is not pressed until we tell synq to wait.
-
-The synq API is very flexible and you should take full advantage of it to make your automation more reliable and failures more identifiable. Read more about synq's API [here][1].
-
-## Transitions
-One of the most helpful patterns with page objects, and therefore darcy, is returning other page objects in their methods. If you expect your login page to take you to an account overview page after a succesful login, then you should have a ```loginExpectingSuccess``` method that returns an ```AccountOverview``` page object.
+So, if you're not familiar with Java 8's lambda expressions, [now's the time to review][2]. What we're doing here should be pretty readable: after we press enter on the query text box, we should expect some _thing_ to satisfy some _condition_ (in this case, it's a list of search results, and the condition is that the list is not empty), and we want to wait up to 30 seconds for that expectation to be met. Behind the scenes, the enter key is not pressed until we tell synq to wait. When the condition is satisfied, the value under examination is returned (in this case, the list of search results). If the condition is not met within the time limit, a TimeoutException will be thrown.
 
 [2]: http://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html
+
+## A quick overview of synq's domain model
+The things that synq can wait for are called [```Event```][3]s. An event is just that: something that may happen in the future and can be awaited. The implementation of a specific event takes care of the waiting. You can get an event to wait for in two different ways: either something else makes event instances for you, or you can construct an event yourself by describing the things that must or must not be true when that event occurs. This is what we have done in our example. When we construct an event this way, we construct a [```PollEvent```][4], that is, the occurrence of this event is determined by //polling// until that condition is met. It's not as accurate as an event that //listens// for a trigger, but they're very flexible and easy to construct.
+
+Harnessing the full extent of the synq API will make your automation more reliable and failures more identifiable. Read more about synq's API [here][1].
+
+[3]: https://github.com/darcy-framework/synq/blob/master/src/main/java/com/redhat/synq/Event.java
+[4]: https://github.com/darcy-framework/synq/blob/master/src/main/java/com/redhat/synq/PollEvent.java
+
+## Transitions
+
+> Note this area of darcy is subject to change.
+
+In our previous example we constructed an event from a condition. When we want to await a transition from one view to another within a context, darcy can provide us an event to wait for. This event is aptly named, [```TransitionEvent```][5]. If page objects are to own behavior, then they must also own transitioning from one page to another. We'll use our transition event to accomplish this.
+
+Let's take a look at a login page. When we login successfully, we expect that the account overview page should load thereafter.
+
+```java
+@RequireAll
+public class Login extends AbstractView {
+  private TextInput login = textInput(By.id("login"));
+  private TextInput password = textInput(By.id("password"));
+  private Button submit = button(By.id("submit"));
+
+  @NotRequired
+  private Label errorMsg = label(By.id("error"));
+
+  public AccountOverview loginExpectingSuccess(Credentials credentials) {
+    login.clearAndType(credentials.login());
+    password.clearAndType(credentials.password());
+    
+    return after(submit::click)
+        .expect(transition().to(new AccountOverview()))
+        .failIf(errorMsg::isDisplayed)
+          .throwing(new InvalidLoginException(credentials, errorMsg.readText()))
+        .waitUpTo(1, TimeUnit.MINUTES);
+  }
+}
+        
+
+[5]: https://github.com/darcy-framework/darcy/blob/master/src/main/java/com/redhat/darcy/ui/TransitionEvent.java
