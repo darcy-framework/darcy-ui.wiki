@@ -24,6 +24,7 @@ public class GoogleSearch extends AbstractView {
       .waitUpTo(30, TimeUnit.SECONDS);
   }
 
+  // The implementation of this method is not important for this example
   public List<SearchResult> getSearchResults() {
     // Get a new list each call to make sure our results are current
     // This uses a custom element implementation... we'll talk about how that works later
@@ -74,6 +75,14 @@ public class Login extends AbstractView {
         .waitUpTo(1, TimeUnit.MINUTES);
   }
 }
-        
+```
+
+So you should notice some differences from our previous example. First, we are passing a pre-made event to ```expect```. This is our transition event. We can create a transition event by calling ```transition()``` (a protected method on AbstractView) and then passing what view we expect to transition to in ```to(View)```.
+
+Secondly, we're using another feature in synq's API: ```failIf```. This accepts another event (or can construct a ```PollEvent``` from a function as we have done here), and the resulting event will wait for //both//. That is, it will react to either event occuring: the transition //or// the error being displayed. If the error is displayed before the transition occurs (which triggers when the transition is complete), then the waiting will halt, an an exception will be thrown. The exception to be thrown is specified in ```throwing``` as you can see above. If the transition occurs before the error is displayed, the test will happily move along. If neither occurs before the timeout (1 minute in this case), a ```TimeoutException``` will be thrown. Got all that?
+
+## Next steps
+
+At this point, we've gone over all the material necessary to construct great views, hallmarks of the page object pattern! We can work with elements, and we can block our thread from moving on until certain necessary conditions are met to keep our automation code in sync with the UI it's interacting with. Now how the heck do we actually open one of these pages in a browser? Where do we even get a browser to work with? What's the relationship between Views and ElementContexts? All of these questions will be answered in [[tutorial #4|Getting Started #4: Contexts and Browsers]].
 
 [5]: https://github.com/darcy-framework/darcy/blob/master/src/main/java/com/redhat/darcy/ui/TransitionEvent.java
