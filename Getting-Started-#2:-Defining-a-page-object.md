@@ -1,4 +1,4 @@
-In Darcy, the fundamental UI modelling type is a [```View```][1]. Views can be entire pages, or subsets of a page. You can model a reusable widget (say, a jQuery datatable or calendar plugin) with a View, and reuse it in other Views like you would an element. If you're modelling a web application, think of View as simply DOM. DOM is a tree structure, and a View can start at any point in the tree. That starting point is the View's [```ElementContext```][4], which we'll learn more about later. 
+In Darcy, the fundamental UI modelling type is a [```View```][1]. Views can be entire pages, or subsets of a page. You can model a reusable widget (say, a jQuery datatable or calendar plugin) with a View, and reuse it in other Views like you would an element. If you're modelling a web application, think of View as simply DOM. DOM is a tree structure, and a View can start at any point in the tree that is not a leaf. The leaves are elements. The starting point of a View is the View's [```ElementContext```][4], which we'll learn more about later. 
 
 Enough details, let's start with the most basic example, the simple page object.
 
