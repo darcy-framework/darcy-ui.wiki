@@ -65,7 +65,7 @@ public class MyHomePage extends AbstractView {
 As you can see, it's a little more verbose, but it allows us to put off creating a ```Locator``` until the method is called, which will be necessary on occasion.
 
 ## Load conditions
-We said the contract of a view is that it must implement the ```View``` interface. These views have extended ```AbstractView```, which does that for us. Now, we can imagine how ```setContext``` and ```getContext``` could be implemented, but what about ```isLoaded?``` How does ```AbstractView``` know whether to return true or false for that method? The answer is right now, it doesn't! But we can fix that quite easily.
+We said the contract of a view is that it must implement the ```View``` interface. The View interface defines three methods: ```setContext```, ```getContext```, and ```isLoaded```. These views have extended ```AbstractView```, which has implemented those for us. Now, we can imagine how ```setContext``` and ```getContext``` could be implemented, but what about ```isLoaded?``` How does ```AbstractView``` know whether to return true or false for that method? The answer is right now, it doesn't! But we can fix that quite easily.
 
 ```java
 import static com.redhat.darcy.ui.Elements.*;
