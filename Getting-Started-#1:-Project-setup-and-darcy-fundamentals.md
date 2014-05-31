@@ -25,4 +25,8 @@ By default, darcy's API's are not even web specific. UI is a common language tha
 
 What is a table? Is it an element? Or is it a collection of more atomic elements? What is a calendar widget? Is the Calendar an element? In darcy, they can, and should be, both a View and an Element. They can behave like a singular element by simply implementing [```Element```][1] (or some extension thereof), and collect a handful of elements into a higher level API by being a View. We'll learn about how to write and integrate custom element implementations later.
 
+## Next steps
+
+You've added a darcy implementation as a dependency to your project and you understand the basics of darcy's domain model. [[Let's start writing some code|Getting Started #2: Defining a View]]!
+
  [1]: https://github.com/darcy-framework/darcy/tree/master/src/main/java/com/redhat/darcy/ui/elements
