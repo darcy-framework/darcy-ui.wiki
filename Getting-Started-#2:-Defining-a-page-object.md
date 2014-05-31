@@ -50,9 +50,9 @@ Here's an equivalent version of page object that looks up elements via the conte
 ```java
 public class MyHomePage extends AbstractView {
   public void login(Credentials credentials) {
-    private TextInput login = getContext().element().textInput(By.id("login"));
-    private TextInput password = getContext().element().textInput(By.id("password"));
-    private Button submit = getContext().element().button(By.id("submit"));
+    TextInput login = getContext().element().textInput(By.id("login"));
+    TextInput password = getContext().element().textInput(By.id("password"));
+    Button submit = getContext().element().button(By.id("submit"));
     
     login.clearAndType(credentials.login());
     password.clearAndType(credentials.password());
