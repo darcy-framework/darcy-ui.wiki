@@ -88,7 +88,7 @@ public class MyHomePage extends AbstractView {
 }
 ```
 
-Did you see what we changed? We added annotations. One at the a class target (```RequireAll```) and one with a field target (```NotRequired```). I bet you can guess what these do! ```RequireAll``` tells ```AbstractView``` that in order for this view to be considered loaded, all of the declared element fields must be displayed, except those annotated with ```NotRequired```. Now ```AbstractView``` knows how to determine if our view is loaded or not.
+Did you see what we changed? We added annotations. One with a class target (```RequireAll```) and one with a field target (```NotRequired```). I bet you can guess what these do! ```RequireAll``` tells ```AbstractView``` that in order for this view to be considered loaded, all of the declared element fields must be displayed, except those annotated with ```NotRequired```. Now ```AbstractView``` knows how to determine if our view is loaded or not.
 
 If you ever needed finer grain control in determining whether a view was loaded or not, you can override the protected method ```loadCondition``` which returns a function that can be used to evaluate whether or not the view is loaded, in addition to annotated elements. If no elements are annotated and ```loadCondition``` is not overriden, an exception will be thrown on a call to ```setContext``` or ```isLoaded``` for that view.
 
