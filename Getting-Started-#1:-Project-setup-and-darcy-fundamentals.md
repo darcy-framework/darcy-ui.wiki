@@ -1,0 +1,1 @@
+These tutorials have moved to the [Automating Applications with Darcy](https://www.gitbook.io/book/alechenninger/automating-applications-with-darcy) GitBook, open sourced [here](https://github.com/darcy-framework/darcy-docs).
