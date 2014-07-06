@@ -19,7 +19,7 @@ To use darcy to write automation, check out the official tutorials hosted on Git
 
 ## Contributing to darcy
 
-Darcy is a young project, and one of the greatest things you could do to contribute is to simply try it out! Feel free to submit feedback or bug reports by opening issues, or even if you simply want to ask a question. Are you a Java pro and spot a [code smell](http://en.wikipedia.org/wiki/Code_smell) or antipattern? Open an issue!
+Darcy is a young project, and one of the greatest things you could do to contribute is to simply try it out! Feel free to submit feedback or bug reports by opening issues, or even if you just want to ask a question. Are you a Java pro and spot a [code smell](http://en.wikipedia.org/wiki/Code_smell) or antipattern? Open an issue!
 
 Contributing code functions on a classic [fork and pull](https://help.github.com/articles/using-pull-requests) model. Please try and follow [Google's Java style guide](https://google-styleguide.googlecode.com/svn/trunk/javaguide.html), with use four space tabs instead of two, and a 100-character column limit. All pull requests will get built automatically on Travis. Please try and write some unit tests for newly introduced behavior, however it is not a hard requirement while the project is young.
 
