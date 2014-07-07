@@ -1,7 +1,9 @@
 Right now the most valuable implementation is WebDriver, but there are other frameworks to automate UI's:
 
-- Sikuli
-- FEST-Swing
-- Android via Selendroid or Appium (you could just use darcy-webdriver but it may make sense to add extension for mobile specific API's and not have to adapt WebDriver API's to mobile -- this is mainly for switching between hybrid and native contexts and other areas where the API is awkward with just WebDriver)
-- iOS via iOSDriver or Appium (same as above)
-- PhantomJS - Again this already has a WebDriver implementation but there are some features of PhantomJS that are being masked by WebDriver -- __in particular the ability to inspect all HTTP traffic__
+| Library    | Comments |
+|------------|----------|
+| Sikuli     |          | 
+| FEST-Swing |          |
+| Android via Selendroid or Appium | You could just use darcy-webdriver but it may make sense to add extension for mobile specific API's and not have to adapt WebDriver API's to mobile -- this is mainly for switching between hybrid and native contexts and other areas where the API is awkward with just WebDriver |
+| iOS via iOSDriver or Appium | Same as above |
+| PhantomJS  | Again this already has a WebDriver implementation but there are some features of PhantomJS that are being masked by WebDriver -- __in particular the ability to inspect all HTTP traffic__ |
