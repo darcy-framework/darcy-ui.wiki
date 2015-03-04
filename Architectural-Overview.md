@@ -1,6 +1,6 @@
 # Architectural Overview
 
-First, it is critical you understand [darcy's domain model](http://alechenninger.gitbooks.io/automating-applications-with-darcy/getting_started/darcy_fundamentals.html).
+First, it is critical you understand [darcy's domain model](http://darcy-framework.gitbooks.io/automating-applications-with-darcy/content/getting_started/darcy_fundamentals.html).
 
 Key classes:
 - [`View`][View.java]: Top level interface for page objects.
