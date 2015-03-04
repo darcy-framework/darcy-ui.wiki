@@ -15,7 +15,7 @@ The synq library is used in order to sync up the automation with the application
 
 ## Using darcy
 
-To use darcy to write automation, check out the official tutorials hosted on GitBook, [Automating Applications with Darcy](https://www.gitbook.io/book/alechenninger/automating-applications-with-darcy).
+To use darcy to write automation, check out the official tutorials hosted on GitBook, [Automating Applications with Darcy](http://darcy-framework.gitbooks.io/automating-applications-with-darcy/).
 
 ## Contributing to darcy
 
