@@ -2,4 +2,4 @@
 * [[Architectural Overview|Architectural Overview]]
 * [[Possible future implementations|Possible future implementations]]
 * External Links:
-  * [Automating Applications with Darcy](https://www.gitbook.io/book/alechenninger/automating-applications-with-darcy)
+  * [Automating Applications with Darcy](http://darcy-framework.gitbooks.io/automating-applications-with-darcy/)
